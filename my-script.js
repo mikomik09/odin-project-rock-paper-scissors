@@ -8,7 +8,7 @@ get the computer choice:
 */
 
 function getComputerChoice(){
-    let computerChoice= '';
+    let computerChoice= buttonId;
 
     let randomNum = Math.floor(Math.random()* 100) + 1
 
@@ -29,7 +29,8 @@ take the userInput and return it with variable humanChoice
 */
 
 function getHumanChoice(){
-    let userInput = prompt("Please enter your choice(rock, paper or scissors): ");
+
+    let userInput = buttonId;
     let humanChoice = userInput;
     return humanChoice;
 }
@@ -53,12 +54,16 @@ let computerScore = 0;
  * if human loses: return : Oh oh! You lost! Paper beats Rock;
  */
 
-function playRound(humanSelection, computerSelection){
+function playRound(humanSelection,computerSelection){
+
+    if (humanScore >= 5 || computerScore >= 5) {
+        return; // ✅ Game already finished
+    }
+
     humanSelection = (getHumanChoice()).toLowerCase();
     computerSelection = getComputerChoice()
     let result = humanSelection + " vs "+ computerSelection;
-    let message = '';
-
+    let message = 'Game start! What do you choose?';
     switch(result){
         case 'paper vs rock':
         case 'rock vs scissors':
@@ -79,26 +84,85 @@ function playRound(humanSelection, computerSelection){
             computerScore++;
             message = `Oh no! You lose this round! ${computerSelection} beats ${humanSelection}!`;
     }
-
-    console.log(message);
-}
-
-/**step 5
- * play the entire game(multiple rounds);
- * invoke playGame;
- * invoke playRound in playGame 5 times;
- */
-
-function playGame (){
-    for(let i = 0; i< 5 ; i++){
-        playRound();
-    }
-    let finalMessage = '';
-    if(humanScore > computerScore){
-        finalMessage = "You beat the computer in 5 round games! Congratulation!"
-    }else{
-        finalMessage = "Sorry! Computer beats you!"
+    //show the result
+    const roundMessage = document.createElement("p");
+    roundMessage.innerText = message;
+    resultDiv.appendChild(roundMessage);
+    //update the socre
+    score.innerText = `Your score: ${humanScore}  Computer Score: ${computerScore}`;
+    
+    //check for winner
+    if(humanScore ===5 || computerScore ===5){
+        announceWinner()
     }
 
-    console.log(finalMessage);
 }
+
+function announceWinner(){
+    let announcement = "";
+    if (humanScore === 5){
+        announcement = "Congratulations! You won the game! First to 5!"
+    }else if(computerScore === 5){
+        announcement === "Sorry!Computer wins the game."
+    }
+
+    //Update announcement in DOM
+    const winnerMessage = document.createElement("h2");
+    winnerMessage.innerText = announcement;
+    resultDiv.appendChild(winnerMessage);
+
+}
+
+//Create three buttons, one for each selection. Add an event listener to the buttons that call your playRound function with the correct playerSelection every time a button is clicked. (you can keep the console.logs for this step)
+const rockButton = document.createElement("button");
+rockButton.id = 'rock';
+rockButton.innerText = "Rock"
+const paperButton = document.createElement("button");
+paperButton.id = 'paper';
+paperButton.innerText = "Paper";
+const scissorButton = document.createElement("button");
+scissorButton.id = "scissors";
+scissorButton.innerText = "Scissors"
+
+const buttonDiv = document.createElement("div");
+buttonDiv.id = 'button-container';
+
+const body = document.querySelector('body');
+body.appendChild(buttonDiv);
+buttonDiv.appendChild(rockButton);
+buttonDiv.appendChild(paperButton);
+buttonDiv.appendChild(scissorButton);
+
+
+rockButton.addEventListener("click", playRound);
+paperButton.addEventListener("click", playRound);
+scissorButton.addEventListener("click", playRound);
+
+const resultDiv = document.createElement("div");
+resultDiv.id = "result-container";
+
+body.appendChild(resultDiv);
+
+//score display;
+ const scoreContainer = document.createElement('div');
+ body.insertBefore(scoreContainer,resultDiv);
+ scoreContainer.id = 'score-container'
+ const score = document.createElement('p');
+
+ scoreContainer.appendChild(score);
+
+//announce a winner of the game once one player reaches 5 points.
+
+
+
+// get the user input value when click the button,and give it to human choice
+
+let buttonId = ""
+function buttonClick(e){
+    buttonId = e.target.id;
+    return buttonId;
+}
+
+rockButton.addEventListener("click", buttonClick);
+paperButton.addEventListener("click", buttonClick);
+scissorButton.addEventListener("click", buttonClick);

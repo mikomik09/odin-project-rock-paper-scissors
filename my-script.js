@@ -92,18 +92,18 @@ function playRound(humanSelection,computerSelection){
     score.innerText = `Your score: ${humanScore}  Computer Score: ${computerScore}`;
     
     //check for winner
-    if(humanScore ===5 || computerScore ===5){
+    if(humanScore >= 5 || computerScore >= 5){
         announceWinner()
     }
-
+    return { humanScore, computerScore };
 }
 
 function announceWinner(){
     let announcement = "";
-    if (humanScore === 5){
-        announcement = "Congratulations! You won the game! First to 5!"
-    }else if(computerScore === 5){
-        announcement === "Sorry!Computer wins the game."
+    if (humanScore >= 5){
+        announcement = "Congratulations! You win the game! First to 5!"
+    }else{
+        announcement = "Sorry!Computer wins the game."
     }
 
     //Update announcement in DOM
